@@ -1,0 +1,11 @@
+app.post("/admin/approve", async (req, res) => {
+  const { id, phone, amount } = req.body;
+
+  await sendMpesa(phone, amount);
+
+  await db.collection("withdrawals").doc(id).update({
+    status: "paid"
+  });
+
+  res.json({ message: "Payment sent" });
+});

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joe Micro-Task</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+    }
+
+    header {
+      background: #020617;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    nav a {
+      color: #38bdf8;
+      margin-left: 15px;
+      text-decoration: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #cbd5f5;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #38bdf8;
+      border: none;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .tasks {
+      padding: 40px 20px;
+    }
+
+    .task {
+      background: #1e293b;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Joe Micro-Task</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Earn Money Online</h2>
+  <p>Complete simple tasks and get paid instantly.</p>
+  <button class="btn" onclick="startWork()">Start Earning</button>
+</section>
+
+<section class="tasks" id="tasks">
+  <h2>Available Tasks</h2>
+
+  <div class="task">
+    <p>✔ Watch a video</p>
+    <button onclick="completeTask(1)">Earn $0.50</button>
+  </div>
+
+  <div class="task">
+    <p>✔ Complete survey</p>
+    <button onclick="completeTask(2)">Earn $1.00</button>
+  </div>
+
+  <div class="task">
+    <p>✔ Sign up on a site</p>
+    <button onclick="completeTask(3)">Earn $1.50</button>
+  </div>
+</section>
+
+<footer id="contact">
+  <p>© 2026 Joe Micro-Task</p>
+</footer>
+
+
+<!-- Link the external JavaScript file -->
+
+<script>
+  let balance = 0;
+
+  function startWork() {
+    alert("Welcome! Start completing tasks to earn money.");
+  }
+
+  function completeTask(taskId) {
+    let earnings = [0, 0.5, 1.0, 1.5];
+    balance += earnings[taskId];
+
+    alert("Task completed! You earned $" + earnings[taskId].toFixed(2));
+    console.log("Total Balance: $" + balance.toFixed(2));
+  }
+
+
+let userEmail = "";
+
+function signup() {
+  userEmail = prompt("Enter your PayPal email:");
+
+  fetch("http://localhost:3000/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: userEmail })
+  })
+  .then(res => res.json())
+  .then(data => alert("Account created"));
+}
+
+function completeTask(amount) {
+  fetch("http://localhost:3000/task", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: userEmail, amount })
+  })
+  .then(res => res.json())
+  .then(data => alert("Balance: $" + data.balance));
+}
+
+function withdraw() {
+  fetch("http://localhost:3000/withdraw", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: userEmail })
+  })
+  .then(res => res.json())
+  .then(data => alert(data.message));
+}
+
+npm install @paypal/payouts-sdk
+
+</script>
+
+</body>
+</html>

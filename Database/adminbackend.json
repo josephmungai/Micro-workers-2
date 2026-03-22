@@ -1,0 +1,14 @@
+// GET pending withdrawals
+app.get("/admin/withdrawals", async (req, res) => {
+  const snapshot = await db.collection("withdrawals")
+    .where("status", "==", "pending")
+    .get();
+
+  let data = [];
+
+  snapshot.forEach(doc => {
+    data.push({ id: doc.id, ...doc.data() });
+  });
+
+  res.json(data);
+});

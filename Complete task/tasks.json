@@ -1,0 +1,13 @@
+app.post("/task", async (req, res) => {
+  const { email, amount } = req.body;
+
+  const userRef = db.collection("users").doc(email);
+
+  await userRef.update({
+    balance: admin.firestore.FieldValue.increment(amount)
+  });
+
+  const updated = await userRef.get();
+
+  res.json({ balance: updated.data().balance });
+});

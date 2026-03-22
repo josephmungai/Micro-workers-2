@@ -1,0 +1,22 @@
+app.post("/withdraw", async (req, res) => {
+  const { email, phone } = req.body;
+
+  const userRef = db.collection("users").doc(email);
+  const user = await userRef.get();
+
+  const balance = user.data().balance;
+
+  if (balance < 5) {
+    return res.json({ message: "Minimum withdrawal is $5" });
+  }
+
+  await db.collection("withdrawals").add({
+    email,
+    phone,
+    amount: balance,
+    status: "pending",
+    createdAt: new Date()
+  });
+
+  res.json({ message: "Request submitted" });
+});

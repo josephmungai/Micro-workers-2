@@ -1,0 +1,15 @@
+app.post("/signup", async (req, res) => {
+  const { email } = req.body;
+
+  const userRef = db.collection("users").doc(email);
+  const user = await userRef.get();
+
+  if (!user.exists) {
+    await userRef.set({
+      balance: 0,
+      createdAt: new Date()
+    });
+  }
+
+  res.json({ message: "User ready" });
+});
